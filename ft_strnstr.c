@@ -1,0 +1,37 @@
+#include "libft.h"
+
+char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
+{
+	size_t	i;
+	size_t	j;
+	size_t	t;
+
+	if (needle[0] == 0)
+		return ((char *)haystack);
+	i = 0;
+	j = 0;
+	while (haystack[i] && i < len)
+	{
+		t = i;
+		while (haystack[i] == needle[j] && i < len)
+		{
+			i++;
+			j++;
+			if (needle[j] == '\0')
+				return ((char *)&haystack[t]);
+		}
+		i = t;
+		j = 0;
+		i++;
+	}
+	return (NULL);
+}
+// #include <stdio.h>
+// int main(void)
+// {
+//     char haystack[] = "hesamllo";
+//     char needle[] = "sam";
+
+//     printf("%s" , strnstr(haystack , needle , 10));
+//     return (0);
+// }
