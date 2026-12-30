@@ -2,6 +2,8 @@
 
 My custom implementation of standard C library functions, utility routines, and singly linked list operations, built from scratch as the foundational project of the **42 Beirut** Core Curriculum.
 
+📚 **[Handwritten Study Notes & Diagrams (Google Drive)]([https://drive.google.com/drive/folders/181Sk7sc0IhiPYmxd09G8Vpe1xIvWvB1l?usp=sharing](https://drive.google.com/drive/folders/187zYHXmqmoULt0534xTWgmKTIQuTLAYZ?usp=share_link))**
+
 ---
 
 ## Overview
