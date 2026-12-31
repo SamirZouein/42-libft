@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: szouein <szouein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/31 09:28:29 by szouein           #+#    #+#             */
-/*   Updated: 2026/12/31 09:39:22 by szouein          ###   ########.fr       */
+/*   Created: 2026/12/31 10:16:24 by szouein           #+#    #+#             */
+/*   Updated: 2026/12/31 10:16:35 by szouein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ void	*ft_calloc(size_t count, size_t size)
 	char	*temp;
 	size_t	i;
 
+	if (size != 0 && count > (size_t)-1 / size)
+		return (NULL);
 	temp = malloc(count * size);
 	if (!temp)
 		return (NULL);
