@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_split.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: szouein <szouein@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/31 09:30:55 by szouein           #+#    #+#             */
+/*   Updated: 2026/12/31 09:47:18 by szouein          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 
 static size_t	ft_countwords(char const *str, char sep)
@@ -50,6 +62,7 @@ static char	*extract_word(char const *s, char c)
 	word[i] = '\0';
 	return (word);
 }
+
 static void	*free_all(char **array, size_t w)
 {
 	while (w > 0)

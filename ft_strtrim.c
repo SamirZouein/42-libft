@@ -1,10 +1,23 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strtrim.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: szouein <szouein@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/31 09:28:49 by szouein           #+#    #+#             */
+/*   Updated: 2026/12/31 09:56:12 by szouein          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 
-static int ft_ifin(char const c , char const *set)
+static int	ft_ifin(char const c, char const *set)
 {
-	size_t i;
+	size_t	i;
+
 	i = 0;
-	while(set[i])
+	while (set[i])
 	{
 		if (c == set[i])
 		{
@@ -27,11 +40,11 @@ char	*ft_strtrim(char const *s1, char const *set)
 		return (NULL);
 	start = 0;
 	end = ft_strlen(s1);
-	while (s1[start] && ft_ifin(s1[start] , set))
+	while (s1[start] && ft_ifin(s1[start], set))
 		start++;
-	while (end > start && ft_ifin(s1[end - 1] , set))
+	while (end > start && ft_ifin(s1[end - 1], set))
 		end--;
-	trimmed = malloc(sizeof(char) * ( end - start + 1));
+	trimmed = malloc(sizeof(char) * (end - start + 1));
 	if (!trimmed)
 		return (NULL);
 	while (start < end)
