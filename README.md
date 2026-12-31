@@ -3,175 +3,147 @@
 ## PART 1 - LIBC FUNCTIONS
 
 ### Character checking functions
-
 **a- isalpha** -- `int ft_isalpha(int c);`
-
-*Checks if the character is alphabetical (a -> z || A -> Z).*
-
+    *checks if the character is alphabetical (a -> z || A -> Z)*
 **b- isdigit** -- `int ft_isdigit(int c);`
-
-*Checks if the character is a digit (0 -> 9).*
-
+    *checks if the character is a digit (0 -> 9)*
 **c- isalnum** -- `int ft_isalnum(int c);`
-
-*Checks if the character is alphanumeric (a -> z || A -> Z || 0 -> 9).*
-
+    *checks if the character is alphanumeric (a -> z || A -> Z || 0 -> 9)*
 **d- isascii** -- `int ft_isascii(int c);`
-
-*Checks if the character belongs to the ASCII table (0 -> 127).*
-
+    *checks if the character belongs to the ASCII table (0 -> 127)*
 **e- isprint** -- `int ft_isprint(int c);`
-
-*Checks if the character is printable (32 -> 126).*
+    *checks if the character is printable (32 -> 126)*
 
 ---
-
 ### String functions
 
-**What is size_t?**
+-> What is **size_t** == unsigned long integer used for sizes and counts in memory ( arrays , indices, allocation size) 
+-> What is **const** == a variable tht cant be chnaged or modified 
 
-Unsigned long integer used for sizes and counts in memory (arrays, indices, allocation size).
-
-**What is const?**
-
-A variable that can't be changed or modified.
 
 **f- strlen** -- `size_t ft_strlen(const char *s);`
-
-*Calculates the length of a string (excluding the '\0' character).*
-
+    *calculates the length of a string (excluding the '\0' character)*
 **k- strlcpy** -- `size_t ft_strlcpy(char *dst, const char *src, size_t size);`
-
-*Copies src into dst, using at most size - 1 bytes and adds '\0'.*
-
+    *copies src into dst, using at most size - 1 bytes and adds '\0'*
 **l- strlcat** -- `size_t ft_strlcat(char *dst, const char *src, size_t size);`
-
-*Appends src to the end of dst while respecting the destination buffer size.*
-
-**Notes:**
-- dstsize is the total space in dest including the bytes already in it.
-- If dst_len > dstsize then there is no space inside the string to fill in more.
-- We loop over `(dst_len + i + 1 < dstsize)` so we:
-  1. Keep 1 byte for the `\0`.
-  2. Don't go over the available space.
+    *appends src to the end of dst while respecting the destination buffer size*
+    
+    //dstsize is the total space in dest inclusing the bytes already in it 
+    //if dst_len > dstsize then there is no space inside the str to fill in more 
+    //we loop over (dst_len + i + 1 < dstsize) so we keep (1)for the /0
+                                                          (2)so we dont go over the availbe space 
 
 **o- strchr** -- `char *ft_strchr(const char *s, int c);`
-
-*Searches for the first occurrence of character c in string s.*
-
-**Note:**
-
-We return `(char *)&s[i]` to get the full string after the first occurrence and as a `char *` (that's the function output). The `&` is to get the memory address of the i-th byte.
+    *searches for the first occurrence of character c in string s*
+     
+     // we return (char *)&s[i] tp get the full string after the first occurence and as a char * ( thats the functin output) and the & is to get the memory adress of the i-th byte
 
 **p- strrchr** -- `char *ft_strrchr(const char *s, int c);`
+    *searches for the last occurrence of character c in string s*
 
-*Searches for the last occurrence of character c in string s.*
-
-**Note:**
-
-It has the same concept as strchr but searches backwards.
+    // it has the same concept of strchr but searches backwards 
 
 **q- strncmp** -- `int ft_strncmp(const char *s1, const char *s2, size_t n);`
+    *compares the first n characters of two strings*
 
-*Compares the first n characters of two strings.*
-
-**Note:**
-
-We return the difference of the ASCII values of the two strings, casted as an unsigned char to match the standard (0 -> 255) and not use values that could be negative.
+    // we return the diffrence of the asci value of the two strings casted as an unisgned char to mathc the  standart ( 0 -> 255) and not use the ones we use that could be negative 
 
 **t- strnstr** -- `char *ft_strnstr(const char *haystack, const char *needle, size_t len);`
+    *searches for the first occurrence of needle in haystack, within len characters*
 
-*Searches for the first occurrence of needle in haystack, within len characters.*
-
-**Note:**
-
-We fix another index and move it while keeping the first one fixed.
+    // we fix an other index and move it while keeping the fors one fix 
 
 **u- atoi** -- `int ft_atoi(const char *nptr);`
-
-*Converts a string into an integer.*
-
+    *converts a string into an integer*
 **w- strdup** -- `char *ft_strdup(const char *s);`
-
-*Allocates memory and creates a duplicate of string s.*
+    *allocates memory and creates a duplicate of string s*
 
 ---
-
 ### Memory functions
 
-**Note:**
-
-The return values in these functions are void because we are working with memory <=> with bits and bytes.
+    // the return values in these functions are void because we are working with memory <=> with bits and bytes 
 
 **g- memset** -- `void *ft_memset(void *s, int c, size_t n);`
+    *fills the first n bytes of memory with the value c*
 
-*Fills the first n bytes of memory with the value c.*
-
-**Notes:**
-- We cast a temp to loop over so we don't lose the start (b) and are able to return it.
-- In each pass we are writing c into temp (which is the address of b) and advancing it.
-- Then we return b, which points to the start.
+    // we cast a temp to loop over so we dont loose the start (b) and are able to return it.
+    // In each pass we are writing c into temp ( which is the adress of b) and advancing it
+    // Then we return b which points to the start
 
 **h- bzero** -- `void ft_bzero(void *s, size_t n);`
+    *sets the first n bytes of memory to zero*
 
-*Sets the first n bytes of memory to zero.*
-
-**Note:**
-
-Same concept as memset but we are replacing the bytes with 0s.
+    //Same concept of memset but weare replacing the bytes with 0s 
 
 **i- memcpy** -- `void *ft_memcpy(void *dest, const void *src, size_t n);`
+    *copies n bytes from src to dest (memory areas must not overlap)*
 
-*Copies n bytes from src to dest (memory areas must not overlap).*
-
-**Notes:**
-- In this function the user inputs two memory addresses that don't overlap, so we copy from right to left.
-- `(void *)0` is used as NULL <=> if there is nothing in dst or src.
-- We cast as `(unsigned char *)` so we can move byte by byte and copy.
+    // in this function the user inputs to mempry adress that dont overlap so we copy from right to left 
+    // (void *)0 is used as NULL <=> if there is nothing in dst or src
+    // we cast as (unsigned char *) so w can move byte by byte and copy
 
 **j- memmove** -- `void *ft_memmove(void *dest, const void *src, size_t n);`
 
-*Copies n bytes from src to dest (handles overlapping memory areas).*
+    *copies n bytes from src to dest (handles overlapping memory areas)*
+    // ts important to case temp chars so we copy safely
+    // In this case we follow the same concept for memcpy but we have to handle 
+    **oveflow** 
+        overflow is when the two memory adress overlap on each other , in that case we have to copy backwards 
+        -> For that case we check if dst > src ( IF the adress is bigger than the sources coy backwards to prevent oveflow )
 
-**Notes:**
-- It's important to cast temp chars so we copy safely.
-- In this case we follow the same concept as memcpy but we have to handle **overflow**.
+    // how does it prevent overflow : 
+    Index:  0   1   2   3   4   5
+            A   B   C   D   E   F
+            ↑       ↑
+            src     dest
 
-**Overflow:**
+        -- let's say we are copying normally , we overwrite source bytes before copying them.
+        Initial: A B C D E F
+        Step 1:  A B A D E F
+        Step 2:  A B A B E F
+        Step 3:  A B A B A F
+        Step 4:  A B A B A B
 
-Overflow is when the two memory addresses overlap on each other. In that case we have to copy backwards.
+        Output:  A B A B A B
 
-- For that case we check if `dst > src` (if the address is bigger than the source, copy backwards to prevent overflow).
+        Result: INCORRECT (original C and D are lost).
 
-**How does it prevent overflow?**
+        If dest > src, we copy backwards (right to left) to avoid overwriting source bytes before copying them.
+        Initial: A B C D E F
+        Step 1:  A B C D D F
+        Step 2:  A B C C D F
+        Step 3:  A B B C D F
+        Step 4:  A B A B C D
 
-```text
-Index:  0   1   2   3   4   5
-        A   B   C   D   E   F
-        ↑       ↑
-        src     dest
+        Output:  A B A B C D
 
-Let's say we are copying normally. We overwrite source bytes before copying them.
+**r- memchr** -- `void *ft_memchr(const void *s, int c, size_t n);`
+    *searches for the first occurrence of byte c in the first n bytes of memory*
 
-Initial: A B C D E F
-Step 1:  A B A D E F
-Step 2:  A B A B E F
-Step 3:  A B A B A F
-Step 4:  A B A B A B
+    // same concept as strchr but for memory ( mre of a general case)
+    // casting as unsigned char * so we can move in the memory using index while keepinghtem positive ( 0 - 255 )
 
-Output:  A B A B A B
+**s- memcmp** -- `int ft_memcmp(const void *s1, const void *s2, size_t n);`
+    *compares the first n bytes of two memory areas*    
 
-Result: INCORRECT (original C and D are lost).
+    // same concept as strcmp but more of a general case 
+    // retrun the diffrence 
+---
 
-If dest > src, we copy backwards (right to left) to avoid overwriting source bytes before copying them.
+### Conversion and allocation functions
+**m- toupper** -- `int ft_toupper(int c);`
+    *converts a lowercase alphabetical character to uppercase*
+**n- tolower** -- `int ft_tolower(int c);`
+    *converts an uppercase alphabetical character to lowercase*
+**v- calloc** -- `void *ft_calloc(size_t nmemb, size_t size);`
+    *allocates memory for nmemb elements of size bytes and initializes all bytes to zero*
+    
+    // count : how many elements we want to allocate 
+    // size : how many bytes each element 
 
-Initial: A B C D E F
-Step 1:  A B C D D F
-Step 2:  A B C C D F
-Step 3:  A B B C D F
-Step 4:  A B A B C D
-
-Output:  A B A B C D
+    // Allocating memory and then replacing all the garbabge value by 0
+    // The condition is an overflow guard:
+        by definition we have to check that count * size > SIZE_MAX **but* by using writting it like that we are already prone to the error so seeing it as a ath equation we divide by size on both ends this way we dont fall in the error  (count * size) if it overflows
 
 
 # PART 2 - ADDITIONAL FUNCTIONS
