@@ -1,4 +1,39 @@
+*This project has been created as part of the 42 curriculum by szouein.*
+
 # LIBFT
+
+## Description
+
+**Libft** is the first project at 42. Its goal is to recreate a set of standard C library (`libc`) functions from scratch, along with additional utility and linked list functions, compiled into a static library (`libft.a`) for use in future 42 C projects.
+
+---
+
+## Instructions
+
+### Compilation
+
+Run `make` at the root of the repository to compile the library:
+
+```bash
+make
+```
+
+* `make` / `make all`: Compiles all source files and creates `libft.a`.
+* `make clean`: Removes object (`.o`) files.
+* `make fclean`: Removes object (`.o`) files and `libft.a`.
+* `make re`: Recompiles the library from scratch.
+
+### Usage
+
+Include `"libft.h"` in your C file and compile with `libft.a`:
+
+```bash
+cc -Wall -Wextra -Werror main.c libft.a -o program
+```
+
+---
+
+## Library Description
 
 ## PART 1 - LIBC FUNCTIONS
 
@@ -140,6 +175,8 @@
       Step 4:  A B A B C D
 
       Output:  A B A B C D
+
+      Result: CORRECT.
   ```
 
 * **r- memchr** -- `void *ft_memchr(const void *s, int c, size_t n);`  
@@ -160,7 +197,7 @@
 
 ---
 
-### Conversion and allocation functions
+#### Conversion and allocation functions
 
 * **m- toupper** -- `int ft_toupper(int c);`  
   *converts a lowercase alphabetical character to uppercase*
@@ -280,10 +317,18 @@ Chain of individual nodes where each node has content and a ponter to the next n
 * **i- lstmap** -- `t_list *ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));`  
   *Creates a new linked list by applying the function f to the content of each node in the original list. If creating a new node fails, it deletes the already-created list using del.*
 
-  ```text
   // create the contnt where u applied the f function 
   // store the content
   // move it to the end and move it to the end of the list
   ```
-
 ---
+
+## Resources
+
+### Classic References
+* Linux `man` pages (`man 3 strlen`, `man 3 memcpy`, `man 3 memmove`, `man 3 calloc`, `man 2 write`, etc.)
+* 42 Norm (`norminette`) documentation
+
+### AI Usage
+* **Documentation**: AI was used to add the required 42 README sections - format it and clean it // was provided a handwritten pdf
+* **Learning & Review**: AI was used to clarify C concepts and edge cases (such as memory overlap in `memmove` and overflow checks in `calloc`) during study.
