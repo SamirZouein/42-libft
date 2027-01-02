@@ -3,12 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strnstr.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: szouein <szouein@student.42.fr>            +#+  +:+       +#+        */
+/*   By: samir <samir@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 09:28:54 by szouein           #+#    #+#             */
-/*   Updated: 2026/12/31 09:28:55 by szouein          ###   ########.fr       */
+/*   Updated: 2027/01/02 13:16:05 by samir            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "libft.h"
 
 #include "libft.h"
 
@@ -22,10 +24,10 @@ char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
 		return ((char *)haystack);
 	i = 0;
 	j = 0;
-	while (haystack[i] && i < len)
+	while (i < len && haystack[i])
 	{
 		t = i;
-		while (haystack[i] == needle[j] && i < len)
+		while (i < len && haystack[i] == needle[j])
 		{
 			i++;
 			j++;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strlcat.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: szouein <szouein@student.42.fr>            +#+  +:+       +#+        */
+/*   By: samir <samir@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 09:29:43 by szouein           #+#    #+#             */
-/*   Updated: 2026/12/31 09:29:44 by szouein          ###   ########.fr       */
+/*   Updated: 2027/01/02 13:17:14 by samir            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,9 @@ size_t	ft_strlcat(char *dst, const char *src, size_t dstsize)
 	src_len = ft_strlen(src);
 	if (dstsize == 0)
 		return (src_len);
-	dst_len = ft_strlen(dst);
+	dst_len = 0;
+	while (dst_len < dstsize && dst[dst_len])
+		dst_len++;
 	if (dst_len >= dstsize)
 		return (dstsize + src_len);
 	i = 0;
